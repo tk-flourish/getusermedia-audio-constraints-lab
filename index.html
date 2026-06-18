@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>getusermedia-audio-constraints-lab</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>getusermedia-audio-constraints-lab — getUserMedia constraints and recording volume</h1>
+
+      <div class="panel">
+        <div class="constraint-row">
+          <label class="chk-label">
+            <input type="checkbox" id="chk-agc" checked>
+            <span>autoGainControl</span>
+          </label>
+          <label class="chk-label">
+            <input type="checkbox" id="chk-ns" checked>
+            <span>noiseSuppression</span>
+          </label>
+          <label class="chk-label">
+            <input type="checkbox" id="chk-ec" checked>
+            <span>echoCancellation</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel controls">
+        <button id="btn-start">▶ Start</button>
+        <button id="btn-stop" disabled>■ Stop</button>
+        <button id="btn-export">↓ Export</button>
+      </div>
+
+      <div class="panel">
+        <canvas id="waveform"></canvas>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="panel">
+          <div id="meter-display">
+            <div class="meter-recorder">Recorder: -- dB</div>
+            <div class="meter-worklet">Worklet:  -- dB</div>
+            <div class="meter-settings">AGC:-- NS:-- EC:--</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div id="result-table"><p>No measurements yet</p></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
